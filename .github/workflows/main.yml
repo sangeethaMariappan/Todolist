@@ -1,0 +1,14 @@
+            name: Run Code and Show Output
+
+            on: [push]
+
+            jobs:
+              build:
+                runs-on: ubuntu-latest
+                steps:
+                  - uses: actions/checkout@v4 # Checkout your repository code
+                  - name: Run my script
+                    run: |
+                      echo "Running my custom script..."
+                      python my_script.py # Replace with your actual command to run code
+                      echo "Script finished."
