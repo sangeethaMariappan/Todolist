@@ -1,0 +1,263 @@
+body {
+  margin: 0;
+  background: #f6f8fc;
+  font-family: "Inter", sans-serif;
+  color: #111827;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  padding: 25px;
+  border-right: 1px solid #e2e8f0;
+  transition: width 0.3s, background 0.3s, color 0.3s;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  color: #2563eb;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  gap: 10px;
+}
+
+.stat-box {
+  width: 80px;
+  height: 80px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  padding-top: 10px;
+}
+
+.stat-number {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Labels */
+.labels {
+  margin-top: 30px;
+}
+
+.labels h3 {
+  margin-bottom: 10px;
+}
+
+.label-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.label-item:hover {
+  background: #f1f5f9;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.work { background: #2563eb; }
+.personal { background: #a855f7; }
+.shopping { background: #22c55e; }
+
+/* MAIN AREA */
+.main {
+  flex: 1;
+  padding: 30px 40px;
+  transition: margin-left 0.3s;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.topbar input {
+  width: 350px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+/* Topbar buttons */
+.topbar-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Toggle button */
+.toggle-btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-size: 18px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 20px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Add task box */
+.task-box,
+#notesSection {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #e2e8f0;
+  transition: background 0.3s, color 0.3s;
+}
+
+.task-box input,
+.task-box select,
+#noteInput {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+/* Rows */
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+#addTaskBtn,
+#addNoteBtn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Task item */
+.task-item {
+  background: #f8fafc;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.task-title {
+  font-weight: bold;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Notes */
+.note-item {
+  background: #f8fafc;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+/* Collapsed sidebar */
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar.collapsed h2,
+.sidebar.collapsed .stats,
+.sidebar.collapsed .labels {
+  display: none;
+}
+
+/* DARK MODE */
+body.dark {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark .sidebar {
+  background: #111827;
+  border-right: 1px solid #374151;
+}
+
+body.dark .sidebar h2 {
+  color: #60a5fa;
+}
+
+body.dark .task-box,
+body.dark #notesSection {
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+}
+
+body.dark .task-box input,
+body.dark .task-box select,
+body.dark #noteInput {
+  background: #4b5563;
+  color: #f9fafb;
+  border: 1px solid #6b7280;
+}
+
+body.dark .task-item,
+body.dark .note-item {
+  background: #4b5563;
+  border: 1px solid #6b7280;
+}
+
+/* Dark mode stat boxes fixed */
+body.dark .stat-box {
+  background: #1e293b;      /* darker box */
+  border-color: #334155;    /* subtle border */
+}
+
+body.dark .stat-number {
+  color: #ffffff;           /* bright white numbers */
+}
+
+body.dark .stat-box p {
+  color: #cbd5e1;           /* light gray text */
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+      <h2>TodoTasks</h2>
+
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-number" id="pendingCount">0</span>
+          <p>Pending</p>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="completedCount">0</span>
+          <p>Done</p>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="noteCount">0</span>
+          <p>Notes</p>
+        </div>
+      </div>
+
+      <div class="labels">
+        <h3>Labels</h3>
+
+          <div class="label-item" data-label="All"> 
+    <span class="dot" style="background:#6b7280;"></span> All
+  </div>
+
+
+        <div class="label-item" data-label="Work"> 
+          <span class="dot work"></span> Work
+        </div>
+
+        <div class="label-item" data-label="Personal">
+          <span class="dot personal"></span> Personal
+        </div>
+
+        <div class="label-item" data-label="Shopping">
+          <span class="dot shopping"></span> Shopping
+        </div>
+      </div>
+
+      <hr style="margin:20px 0; border-color:#eee;" />
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main">
+
+      <!-- Topbar (Search removed) -->
+      <div class="topbar">
+
+        <!-- ONLY Sort + Toggles kept -->
+        <select id="sortSelect">
+          <option value="default">Sort by</option>
+          <option value="date">Due Date</option>
+          <option value="name">Name</option>
+        </select>
+
+        <div class="topbar-buttons">
+          <button id="sidebarToggle" class="toggle-btn">☰</button>
+          <button id="darkModeToggle" class="toggle-btn">🌙</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" id="tasksTab">Tasks</button>
+        <button class="tab" id="notesTab">Notes</button>
+      </div>
+
+      <!-- Add Task Box -->
+      <div class="task-box" id="taskSection">
+
+        <input type="text" id="taskTitle" placeholder="Task title…" />
+        <input type="text" id="taskDetails" placeholder="Description…" />
+
+        <div class="row">
+          <input type="date" id="taskDate" />
+          <input type="time" id="taskTime" />
+        </div>
+
+        <select id="taskLabel">
+          <option value="">Select label</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+        
+
+        <button id="addTaskBtn">Add Task</button>
+
+        <!-- TASK LIST -->
+        <div id="taskList"></div>
+      </div>
+
+      <!-- Notes Section -->
+     <!-- Notes Section -->
+<div id="notesSection" style="display:none;">
+
+  <h3 style="margin-bottom:10px;">Notes</h3>
+
+  <div class="task-box">
+    <textarea id="noteInput" placeholder="Write note…" rows="4"></textarea>
+
+    <!-- NOTE LABEL ADDED (important) -->
+    <select id="noteLabel">
+      <option value="">Select label</option>
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Shopping">Shopping</option>
+    </select>
+
+    <button id="addNoteBtn">Save Note</button>
+  </div>
+
+  <!-- Saved notes appear here -->
+  <div id="noteList"></div>
+
+</div>
+
+
+    </main>
+
+  </div>
+
+  <script src="App.js"></script>
+</body>
+</html>
